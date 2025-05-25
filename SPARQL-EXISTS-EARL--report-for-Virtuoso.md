@@ -1,6 +1,6 @@
 This is what I generated for Virtuoso.  Along with (minimal) EARL information there is results for each query that produced results.
 
-The format of the results is an RDF list of binding sets.  A binding set is an RDF list of bindings.  A binding is an RDF node with an earlr:variable and an earlr:value value.  The result might need a bit of work to be Turtle as some engines don't return identifiers for blank nodes, leading to illegal blank node syntax.
+The format of the results is an RDF list of binding sets.  A binding set is an RDF list of bindings.  A binding is an RDF node with an earlr:variable and an earlr:value value.  
 
 ```
 @prefix earl: <http://www.w3.org/ns/earl#> .
@@ -20,7 +20,7 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-empty-bgp-01> ;
    dct:title "EXISTS - empty BGP - subSELECT" ;
-   earlr:answer (  (  [ earlr:variable "_star_fake" ; earlr:value "val"^^<http://www.w3.org/2001/XMLSchema#integer ] ) ) ;
+   earlr:answer (  (  [ earlr:variable "_star_fake" ; earlr:value "1"^^<http://www.w3.org/2001/XMLSchema#integer ] ) ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -28,7 +28,7 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-empty-bgp-02> ;
    dct:title "EXISTS - empty BGP - VALUES" ;
-   earlr:answer (  (  [ earlr:variable "_star_fake" ; earlr:value "val"^^<http://www.w3.org/2001/XMLSchema#integer ] ) ) ;
+   earlr:answer (  (  [ earlr:variable "_star_fake" ; earlr:value "1"^^<http://www.w3.org/2001/XMLSchema#integer ] ) ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 
@@ -50,7 +50,7 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-bad-syntax-01> ;
    dct:title "EXISTS - BIND undefined" ;
-   earlr:answer (  (  [ earlr:variable "o" ; earlr:value _:nodeID://b10002 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10003 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10009 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10010 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10014 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10015 ] ) (  [ earlr:variable "o" ; earlr:value "val" ] ) (  [ earlr:variable "o" ; earlr:value "val" ] ) ) ;
+   earlr:answer (  ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -66,7 +66,7 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-bad-syntax-03> ;
    dct:title "EXISTS - BOUND undefined" ;
-   earlr:answer (  (  [ earlr:variable "o" ; earlr:value _:nodeID://b10002 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10003 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10009 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10010 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10014 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10015 ] ) (  [ earlr:variable "o" ; earlr:value "val" ] ) (  [ earlr:variable "o" ; earlr:value "val" ] ) ) ;
+   earlr:answer (  ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -90,7 +90,7 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-good-syntax-01> ;
    dct:title "EXISTS - BIND" ;
-   earlr:answer (  (  [ earlr:variable "o" ; earlr:value _:nodeID://b10002 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10003 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10009 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10010 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10014 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10015 ] ) (  [ earlr:variable "o" ; earlr:value "val" ] ) (  [ earlr:variable "o" ; earlr:value "val" ] ) ) ;
+   earlr:answer (  ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 
@@ -112,16 +112,16 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-bgp-1> ;
    dct:title "EXISTS - BGP-1" ;
-   earlr:answer (  (  [ earlr:variable "x" ; earlr:value _:nodeID://b10001 ] ) (  [ earlr:variable "x" ; earlr:value _:nodeID://b10006 ] ) (  [ earlr:variable "x" ; earlr:value _:nodeID://b10008 ] ) (  [ earlr:variable "x" ; earlr:value _:nodeID://b10013 ] ) ) ;
-   earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
+   earlr:answer (  ) ;
+   earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
    earl:assertedBy _:pfps ;
    earl:subject _:Virtuoso ;
    earl:test <#exists-bgp-2> ;
    dct:title "EXISTS - BGP-2" ;
-   earlr:answer (  (  [ earlr:variable "x" ; earlr:value _:nodeID://b10001 ] ) (  [ earlr:variable "x" ; earlr:value _:nodeID://b10006 ] ) (  [ earlr:variable "x" ; earlr:value _:nodeID://b10008 ] ) (  [ earlr:variable "x" ; earlr:value _:nodeID://b10013 ] ) (  [ earlr:variable "x" ; earlr:value _:nodeID://b10018 ] ) ) ;
-   earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
+   earlr:answer (  (  [ earlr:variable "x" ; earlr:value _:e0 ] ) ) ;
+   earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 
 
@@ -164,16 +164,16 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exist-subselect-hidden> ;
    dct:title "EXISTS - Substitute a subselect hidden variable" ;
-   earlr:answer (  (  [ earlr:variable "o" ; earlr:value _:nodeID://b10002 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10003 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10009 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10010 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10014 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10015 ] ) (  [ earlr:variable "o" ; earlr:value "val" ] ) (  [ earlr:variable "o" ; earlr:value "val" ] ) ) ;
-   earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
+   earlr:answer (  (  [ earlr:variable "o" ; earlr:value "A" ] ) (  [ earlr:variable "o" ; earlr:value "B" ] ) ) ;
+   earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
    earl:assertedBy _:pfps ;
    earl:subject _:Virtuoso ;
    earl:test <#exist-subselect-no-projection> ;
    dct:title "EXISTS - Substitute a subselect variable without projection" ;
-   earlr:answer (  (  [ earlr:variable "o" ; earlr:value _:nodeID://b10002 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10003 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10009 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10010 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10014 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10015 ] ) (  [ earlr:variable "o" ; earlr:value "val" ] ) (  [ earlr:variable "o" ; earlr:value "val" ] ) ) ;
-   earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
+   earlr:answer (  (  [ earlr:variable "o" ; earlr:value "A" ] ) (  [ earlr:variable "o" ; earlr:value "B" ] ) ) ;
+   earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 
 
@@ -194,7 +194,7 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-expr-bind-01> ;
    dct:title "EXISTS - BIND expression" ;
-   earlr:answer (  (  [ earlr:variable "X" ; earlr:value "val"^^<http://www.w3.org/2001/XMLSchema#integer ] ) ) ;
+   earlr:answer (  (  [ earlr:variable "X" ; earlr:value "1"^^<http://www.w3.org/2001/XMLSchema#integer ] ) ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -202,7 +202,7 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-expr-bind-02> ;
    dct:title "EXISTS - BIND expression - empty data" ;
-   earlr:answer (  (  [ earlr:variable "X" ; earlr:value "val"^^<http://www.w3.org/2001/XMLSchema#integer ] ) ) ;
+   earlr:answer (  (  [ earlr:variable "X" ; earlr:value "1"^^<http://www.w3.org/2001/XMLSchema#integer ] ) ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -210,7 +210,7 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-expr-group-by-01> ;
    dct:title "EXISTS - GROUP BY expression" ;
-   earlr:answer (  (  [ earlr:variable "C" ; earlr:value "val"^^<http://www.w3.org/2001/XMLSchema#integer ] ) ) ;
+   earlr:answer (  (  [ earlr:variable "C" ; earlr:value "1"^^<http://www.w3.org/2001/XMLSchema#integer ] ) ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -218,7 +218,7 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-expr-group-by-02> ;
    dct:title "EXISTS - GROUP BY expression - empty data" ;
-   earlr:answer (  (  [ earlr:variable "C" ; earlr:value "val"^^<http://www.w3.org/2001/XMLSchema#integer ] ) ) ;
+   earlr:answer (  (  [ earlr:variable "C" ; earlr:value "1"^^<http://www.w3.org/2001/XMLSchema#integer ] ) ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -226,7 +226,7 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-expr-order-by-01> ;
    dct:title "EXISTS - ORDER BY expression" ;
-   earlr:answer (  (  [ earlr:variable "_star_fake" ; earlr:value "val"^^<http://www.w3.org/2001/XMLSchema#integer ] ) ) ;
+   earlr:answer (  (  [ earlr:variable "_star_fake" ; earlr:value "1"^^<http://www.w3.org/2001/XMLSchema#integer ] ) ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -234,7 +234,7 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-expr-order-by-02> ;
    dct:title "EXISTS - ORDER BY expression - empty data" ;
-   earlr:answer (  (  [ earlr:variable "_star_fake" ; earlr:value "val"^^<http://www.w3.org/2001/XMLSchema#integer ] ) ) ;
+   earlr:answer (  (  [ earlr:variable "_star_fake" ; earlr:value "1"^^<http://www.w3.org/2001/XMLSchema#integer ] ) ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -242,7 +242,7 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-expr-select-01> ;
    dct:title "EXISTS - SELECT expression" ;
-   earlr:answer (  (  [ earlr:variable "X" ; earlr:value "val"^^<http://www.w3.org/2001/XMLSchema#integer ] ) ) ;
+   earlr:answer (  (  [ earlr:variable "X" ; earlr:value "1"^^<http://www.w3.org/2001/XMLSchema#integer ] ) ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -250,7 +250,7 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-expr-select-02> ;
    dct:title "EXISTS - SELECT expression - empty data" ;
-   earlr:answer (  (  [ earlr:variable "X" ; earlr:value "val"^^<http://www.w3.org/2001/XMLSchema#integer ] ) ) ;
+   earlr:answer (  (  [ earlr:variable "X" ; earlr:value "1"^^<http://www.w3.org/2001/XMLSchema#integer ] ) ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 
@@ -272,16 +272,16 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-bnode-01> ;
    dct:title "EXISTS - Data blank node, no BGP match" ;
-   earlr:answer (  (  [ earlr:variable "o" ; earlr:value _:nodeID://b10003 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10010 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10015 ] ) ) ;
-   earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
+   earlr:answer (  ) ;
+   earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
    earl:assertedBy _:pfps ;
    earl:subject _:Virtuoso ;
    earl:test <#exists-bnode-02> ;
    dct:title "EXISTS - Data blank node, same blank node BGP match" ;
-   earlr:answer (  (  [ earlr:variable "o" ; earlr:value _:nodeID://b10003 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10010 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10015 ] ) (  [ earlr:variable "o" ; earlr:value _:nodeID://b10020 ] ) ) ;
-   earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
+   earlr:answer (  (  [ earlr:variable "o" ; earlr:value _:e0 ] ) ) ;
+   earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 
 
@@ -404,7 +404,7 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#existsBound01> ;
    dct:title "EXISTS substitution to variable in BOUND" ;
-   earlr:answer (  (  [ earlr:variable "x" ; earlr:value <http://www.example.org/b> ] ) (  [ earlr:variable "x" ; earlr:value <http://www.example.org/c> ] ) ) ;
+   earlr:answer (  (  [ earlr:variable "x" ; earlr:value <http://www.example.org/b> ] ) ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -444,7 +444,7 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#existsScope02> ;
    dct:title "Twin BIND in EXISTS to FILTER variables with same value" ;
-   earlr:answer (  (  [ earlr:variable "x" ; earlr:value <http://www.example.org/b> ] ) (  [ earlr:variable "x" ; earlr:value <http://www.example.org/b> ] ) (  [ earlr:variable "x" ; earlr:value <http://www.example.org/s> ] ) (  [ earlr:variable "x" ; earlr:value <http://www.example.org/s> ] ) (  [ earlr:variable "x" ; earlr:value <http://www.example.org/t> ] ) (  [ earlr:variable "x" ; earlr:value <http://www.example.org/s> ] ) (  [ earlr:variable "x" ; earlr:value <http://www.example.org/t> ] ) (  [ earlr:variable "x" ; earlr:value <http://www.example.org/s> ] ) (  [ earlr:variable "x" ; earlr:value <http://www.example.org/s> ] ) (  [ earlr:variable "x" ; earlr:value <http://www.example.org/s> ] ) (  [ earlr:variable "x" ; earlr:value <http://www.example.org/s> ] ) ) ;
+   earlr:answer (  (  [ earlr:variable "x" ; earlr:value <http://www.example.org/b> ] ) (  [ earlr:variable "x" ; earlr:value <http://www.example.org/s> ] ) ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -570,7 +570,7 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#exists01> ;
    dct:title "Exists with one constant" ;
-   earlr:answer (  (  [ earlr:variable "s" ; earlr:value <http://www.example.org/s> ] [ earlr:variable "p" ; earlr:value <http://www.example.org/p> ] [ earlr:variable "o" ; earlr:value <http://www.example.org/o> ] ) (  [ earlr:variable "s" ; earlr:value <http://www.example.org/s> ] [ earlr:variable "p" ; earlr:value <http://www.example.org/p> ] [ earlr:variable "o" ; earlr:value <http://www.example.org/o1> ] ) (  [ earlr:variable "s" ; earlr:value <http://www.example.org/s> ] [ earlr:variable "p" ; earlr:value <http://www.example.org/p> ] [ earlr:variable "o" ; earlr:value <http://www.example.org/o2> ] ) (  [ earlr:variable "s" ; earlr:value <http://www.example.org/s> ] [ earlr:variable "p" ; earlr:value <http://www.example.org/p> ] [ earlr:variable "o" ; earlr:value _:nodeID://b10004 ] ) (  [ earlr:variable "s" ; earlr:value <http://www.example.org/s> ] [ earlr:variable "p" ; earlr:value <http://www.example.org/p> ] [ earlr:variable "o" ; earlr:value _:nodeID://b10011 ] ) (  [ earlr:variable "s" ; earlr:value <http://www.example.org/s> ] [ earlr:variable "p" ; earlr:value <http://www.example.org/p> ] [ earlr:variable "o" ; earlr:value _:nodeID://b10016 ] ) (  [ earlr:variable "s" ; earlr:value <http://www.example.org/s> ] [ earlr:variable "p" ; earlr:value <http://www.example.org/p> ] [ earlr:variable "o" ; earlr:value _:nodeID://b10021 ] ) ) ;
+   earlr:answer (  (  [ earlr:variable "s" ; earlr:value <http://www.example.org/s> ] [ earlr:variable "p" ; earlr:value <http://www.example.org/p> ] [ earlr:variable "o" ; earlr:value <http://www.example.org/o> ] ) (  [ earlr:variable "s" ; earlr:value <http://www.example.org/s> ] [ earlr:variable "p" ; earlr:value <http://www.example.org/p> ] [ earlr:variable "o" ; earlr:value <http://www.example.org/o1> ] ) (  [ earlr:variable "s" ; earlr:value <http://www.example.org/s> ] [ earlr:variable "p" ; earlr:value <http://www.example.org/p> ] [ earlr:variable "o" ; earlr:value <http://www.example.org/o2> ] ) (  [ earlr:variable "s" ; earlr:value <http://www.example.org/s> ] [ earlr:variable "p" ; earlr:value <http://www.example.org/p> ] [ earlr:variable "o" ; earlr:value _:e0 ] ) ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -578,7 +578,7 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#exists02> ;
    dct:title "Exists with ground triple" ;
-   earlr:answer (  (  [ earlr:variable "s" ; earlr:value <http://www.example.org/s> ] [ earlr:variable "p" ; earlr:value <http://www.example.org/p> ] ) (  [ earlr:variable "s" ; earlr:value <http://www.example.org/t> ] [ earlr:variable "p" ; earlr:value <http://www.example.org/p> ] ) ) ;
+   earlr:answer (  (  [ earlr:variable "s" ; earlr:value <http://www.example.org/t> ] [ earlr:variable "p" ; earlr:value <http://www.example.org/p> ] ) (  [ earlr:variable "s" ; earlr:value <http://www.example.org/s> ] [ earlr:variable "p" ; earlr:value <http://www.example.org/p> ] ) ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -604,6 +604,10 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    dct:title "Nested negative exists in positive exists" ;
    earlr:answer (  ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
+
+
+
+
 ```
 
 
