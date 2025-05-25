@@ -120,8 +120,8 @@ _:MillenniumDB doap:name "MillenniumDB" ; rdf:type doap:Project .
    earl:subject _:MillenniumDB ;
    earl:test <#exists-bgp-2> ;
    dct:title "EXISTS - BGP-2" ;
-   earlr:answer (  (  [ earlr:variable "x" ; earlr:value _:_:b0 ] ) ) ;
-   earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
+   earlr:answer (  (  [ earlr:variable "x" ; earlr:value _:e0 ] ) ) ;
+   earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 
 
@@ -164,7 +164,7 @@ _:MillenniumDB doap:name "MillenniumDB" ; rdf:type doap:Project .
    earl:subject _:MillenniumDB ;
    earl:test <#exist-subselect-hidden> ;
    dct:title "EXISTS - Substitute a subselect hidden variable" ;
-   earlr:answer (  (  [ earlr:variable "o" ; earlr:value "val" ] ) (  [ earlr:variable "o" ; earlr:value "val" ] ) (  [ earlr:variable "o" ; earlr:value "val" ] ) (  [ earlr:variable "o" ; earlr:value "val" ] ) ) ;
+   earlr:answer (  (  [ earlr:variable "o" ; earlr:value "A" ] ) (  [ earlr:variable "o" ; earlr:value "A" ] ) (  [ earlr:variable "o" ; earlr:value "B" ] ) (  [ earlr:variable "o" ; earlr:value "B" ] ) ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -172,7 +172,7 @@ _:MillenniumDB doap:name "MillenniumDB" ; rdf:type doap:Project .
    earl:subject _:MillenniumDB ;
    earl:test <#exist-subselect-no-projection> ;
    dct:title "EXISTS - Substitute a subselect variable without projection" ;
-   earlr:answer (  (  [ earlr:variable "o" ; earlr:value "val" ] ) (  [ earlr:variable "o" ; earlr:value "val" ] ) ) ;
+   earlr:answer (  (  [ earlr:variable "o" ; earlr:value "A" ] ) (  [ earlr:variable "o" ; earlr:value "B" ] ) ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 
@@ -194,7 +194,7 @@ _:MillenniumDB doap:name "MillenniumDB" ; rdf:type doap:Project .
    earl:subject _:MillenniumDB ;
    earl:test <#exists-expr-bind-01> ;
    dct:title "EXISTS - BIND expression" ;
-   earlr:answer (  (  [ earlr:variable "X" ; earlr:value "val"^^<http://www.w3.org/2001/XMLSchema#boolean ] ) ) ;
+   earlr:answer (  (  [ earlr:variable "X" ; earlr:value "true"^^<http://www.w3.org/2001/XMLSchema#boolean ] ) ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -202,7 +202,7 @@ _:MillenniumDB doap:name "MillenniumDB" ; rdf:type doap:Project .
    earl:subject _:MillenniumDB ;
    earl:test <#exists-expr-bind-02> ;
    dct:title "EXISTS - BIND expression - empty data" ;
-   earlr:answer (  (  [ earlr:variable "X" ; earlr:value "val"^^<http://www.w3.org/2001/XMLSchema#boolean ] ) ) ;
+   earlr:answer (  (  [ earlr:variable "X" ; earlr:value "false"^^<http://www.w3.org/2001/XMLSchema#boolean ] ) ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -210,7 +210,7 @@ _:MillenniumDB doap:name "MillenniumDB" ; rdf:type doap:Project .
    earl:subject _:MillenniumDB ;
    earl:test <#exists-expr-group-by-01> ;
    dct:title "EXISTS - GROUP BY expression" ;
-   earlr:answer (  (  [ earlr:variable "C" ; earlr:value "val"^^<http://www.w3.org/2001/XMLSchema#integer ] ) ) ;
+   earlr:answer (  (  [ earlr:variable "C" ; earlr:value "1"^^<http://www.w3.org/2001/XMLSchema#integer ] ) ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -218,7 +218,7 @@ _:MillenniumDB doap:name "MillenniumDB" ; rdf:type doap:Project .
    earl:subject _:MillenniumDB ;
    earl:test <#exists-expr-group-by-02> ;
    dct:title "EXISTS - GROUP BY expression - empty data" ;
-   earlr:answer (  (  [ earlr:variable "C" ; earlr:value "val"^^<http://www.w3.org/2001/XMLSchema#integer ] ) ) ;
+   earlr:answer (  (  [ earlr:variable "C" ; earlr:value "1"^^<http://www.w3.org/2001/XMLSchema#integer ] ) ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -242,7 +242,7 @@ _:MillenniumDB doap:name "MillenniumDB" ; rdf:type doap:Project .
    earl:subject _:MillenniumDB ;
    earl:test <#exists-expr-select-01> ;
    dct:title "EXISTS - SELECT expression" ;
-   earlr:answer (  (  [ earlr:variable "X" ; earlr:value "val"^^<http://www.w3.org/2001/XMLSchema#boolean ] ) ) ;
+   earlr:answer (  (  [ earlr:variable "X" ; earlr:value "true"^^<http://www.w3.org/2001/XMLSchema#boolean ] ) ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -250,7 +250,7 @@ _:MillenniumDB doap:name "MillenniumDB" ; rdf:type doap:Project .
    earl:subject _:MillenniumDB ;
    earl:test <#exists-expr-select-02> ;
    dct:title "EXISTS - SELECT expression - empty data" ;
-   earlr:answer (  (  [ earlr:variable "X" ; earlr:value "val"^^<http://www.w3.org/2001/XMLSchema#boolean ] ) ) ;
+   earlr:answer (  (  [ earlr:variable "X" ; earlr:value "false"^^<http://www.w3.org/2001/XMLSchema#boolean ] ) ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 
@@ -280,8 +280,8 @@ _:MillenniumDB doap:name "MillenniumDB" ; rdf:type doap:Project .
    earl:subject _:MillenniumDB ;
    earl:test <#exists-bnode-02> ;
    dct:title "EXISTS - Data blank node, same blank node BGP match" ;
-   earlr:answer (  (  [ earlr:variable "o" ; earlr:value _:_:b0 ] ) ) ;
-   earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
+   earlr:answer (  (  [ earlr:variable "o" ; earlr:value _:e0 ] ) ) ;
+   earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 
 
@@ -603,6 +603,8 @@ _:MillenniumDB doap:name "MillenniumDB" ; rdf:type doap:Project .
    dct:title "Nested negative exists in positive exists" ;
    earlr:answer (  ) ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
+
+
 
 
 
