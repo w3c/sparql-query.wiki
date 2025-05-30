@@ -8,7 +8,7 @@ The format of the results is an RDF list of binding sets.  A binding set is an R
 @prefix doap: <http://usefulinc.com/ns/doap#> .
 @prefix foaf: <http://xmlns.com/foaf/1.0/> .
 @prefix dct: <http://purl.org/dc/terms/> .
-@prefix earlr: <http://example.org/result/> .
+@prefix qt: <http://www.w3.org/2001/sw/DataAccess/tests/test-query#> .
 
 _:pfps rdf:type foaf:Person ;
        foaf:name "Peter F. Patel-Schneider" .
@@ -20,7 +20,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-empty-bgp-01> ;
    dct:title "EXISTS - empty BGP - subSELECT" ;
-   earlr:answer (  (  [ earlr:variable "_star_fake" ; earlr:value "1"^^<http://www.w3.org/2001/XMLSchema#integer> ] ) ) ;
+   qt:answers (  (  [ qt:variable "_star_fake" ; qt:value "1"^^<http://www.w3.org/2001/XMLSchema#integer> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["_star_fake"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"_star_fake": {"type": "typed-literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer", "value": "1"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -28,7 +29,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-empty-bgp-02> ;
    dct:title "EXISTS - empty BGP - VALUES" ;
-   earlr:answer (  (  [ earlr:variable "_star_fake" ; earlr:value "1"^^<http://www.w3.org/2001/XMLSchema#integer> ] ) ) ;
+   qt:answers (  (  [ qt:variable "_star_fake" ; qt:value "1"^^<http://www.w3.org/2001/XMLSchema#integer> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["_star_fake"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"_star_fake": {"type": "typed-literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer", "value": "1"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 
@@ -38,7 +40,7 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
 @prefix doap: <http://usefulinc.com/ns/doap#> .
 @prefix foaf: <http://xmlns.com/foaf/1.0/> .
 @prefix dct: <http://purl.org/dc/terms/> .
-@prefix earlr: <http://example.org/result/> .
+@prefix qt: <http://www.w3.org/2001/sw/DataAccess/tests/test-query#> .
 
 _:pfps rdf:type foaf:Person ;
        foaf:name "Peter F. Patel-Schneider" .
@@ -50,7 +52,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-bad-syntax-01> ;
    dct:title "EXISTS - BIND undefined" ;
-   earlr:answer (  ) ;
+   qt:answers (  ) ;
+   qt:json '{"head": {"link": [], "vars": ["o"]}, "results": {"distinct": false, "ordered": true, "bindings": []}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -58,7 +61,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-bad-syntax-02> ;
    dct:title "EXISTS - VALUES undefined" ;
-   earlr:answer (  ) ;
+   qt:answers (  ) ;
+   qt:json '{"head": {"link": [], "vars": ["o"]}, "results": {"distinct": false, "ordered": true, "bindings": []}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -66,7 +70,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-bad-syntax-03> ;
    dct:title "EXISTS - BOUND undefined" ;
-   earlr:answer (  ) ;
+   qt:answers (  ) ;
+   qt:json '{"head": {"link": [], "vars": ["o"]}, "results": {"distinct": false, "ordered": true, "bindings": []}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -74,7 +79,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-bad-syntax-04> ;
    dct:title "EXISTS - sub-SELECT undefined - 1" ;
-   earlr:answer (  ) ;
+   qt:answers (  ) ;
+   qt:json '{"head": {"link": [], "vars": ["o"]}, "results": {"distinct": false, "ordered": true, "bindings": []}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -82,7 +88,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-bad-syntax-05> ;
    dct:title "EXISTS - sub-SELECT undefined - 2" ;
-   earlr:answer (  ) ;
+   qt:answers (  ) ;
+   qt:json '{"head": {"link": [], "vars": ["o"]}, "results": {"distinct": false, "ordered": true, "bindings": []}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -90,7 +97,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-good-syntax-01> ;
    dct:title "EXISTS - BIND" ;
-   earlr:answer (  ) ;
+   qt:answers (  ) ;
+   qt:json '{"head": {"link": [], "vars": ["o"]}, "results": {"distinct": false, "ordered": true, "bindings": []}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 
@@ -100,7 +108,7 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
 @prefix doap: <http://usefulinc.com/ns/doap#> .
 @prefix foaf: <http://xmlns.com/foaf/1.0/> .
 @prefix dct: <http://purl.org/dc/terms/> .
-@prefix earlr: <http://example.org/result/> .
+@prefix qt: <http://www.w3.org/2001/sw/DataAccess/tests/test-query#> .
 
 _:pfps rdf:type foaf:Person ;
        foaf:name "Peter F. Patel-Schneider" .
@@ -112,7 +120,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-bgp-1> ;
    dct:title "EXISTS - BGP-1" ;
-   earlr:answer (  ) ;
+   qt:answers (  ) ;
+   qt:json '{"head": {"link": [], "vars": ["x"]}, "results": {"distinct": false, "ordered": true, "bindings": []}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -120,7 +129,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-bgp-2> ;
    dct:title "EXISTS - BGP-2" ;
-   earlr:answer (  (  [ earlr:variable "x" ; earlr:value _:e0 ] ) ) ;
+   qt:answers (  (  [ qt:variable "x" ; qt:value _:e0 ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["x"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"x": {"type": "bnode", "value": "nodeID://b10001"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 
@@ -130,7 +140,7 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
 @prefix doap: <http://usefulinc.com/ns/doap#> .
 @prefix foaf: <http://xmlns.com/foaf/1.0/> .
 @prefix dct: <http://purl.org/dc/terms/> .
-@prefix earlr: <http://example.org/result/> .
+@prefix qt: <http://www.w3.org/2001/sw/DataAccess/tests/test-query#> .
 
 _:pfps rdf:type foaf:Person ;
        foaf:name "Peter F. Patel-Schneider" .
@@ -142,7 +152,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-minus-1> ;
    dct:title "EXISTS - MINUS-1" ;
-   earlr:answer (  ) ;
+   qt:answers (  ) ;
+   qt:json '{"head": {"link": [], "vars": ["x"]}, "results": {"distinct": false, "ordered": true, "bindings": []}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 
@@ -152,7 +163,7 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
 @prefix doap: <http://usefulinc.com/ns/doap#> .
 @prefix foaf: <http://xmlns.com/foaf/1.0/> .
 @prefix dct: <http://purl.org/dc/terms/> .
-@prefix earlr: <http://example.org/result/> .
+@prefix qt: <http://www.w3.org/2001/sw/DataAccess/tests/test-query#> .
 
 _:pfps rdf:type foaf:Person ;
        foaf:name "Peter F. Patel-Schneider" .
@@ -164,7 +175,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exist-subselect-hidden> ;
    dct:title "EXISTS - Substitute a subselect hidden variable" ;
-   earlr:answer (  (  [ earlr:variable "o" ; earlr:value "A" ] ) (  [ earlr:variable "o" ; earlr:value "B" ] ) ) ;
+   qt:answers (  (  [ qt:variable "o" ; qt:value "A" ] ) (  [ qt:variable "o" ; qt:value "B" ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["o"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"o": {"type": "literal", "value": "A"}}, {"o": {"type": "literal", "value": "B"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -172,7 +184,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exist-subselect-no-projection> ;
    dct:title "EXISTS - Substitute a subselect variable without projection" ;
-   earlr:answer (  (  [ earlr:variable "o" ; earlr:value "A" ] ) (  [ earlr:variable "o" ; earlr:value "B" ] ) ) ;
+   qt:answers (  (  [ qt:variable "o" ; qt:value "A" ] ) (  [ qt:variable "o" ; qt:value "B" ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["o"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"o": {"type": "literal", "value": "A"}}, {"o": {"type": "literal", "value": "B"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 
@@ -182,7 +195,7 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
 @prefix doap: <http://usefulinc.com/ns/doap#> .
 @prefix foaf: <http://xmlns.com/foaf/1.0/> .
 @prefix dct: <http://purl.org/dc/terms/> .
-@prefix earlr: <http://example.org/result/> .
+@prefix qt: <http://www.w3.org/2001/sw/DataAccess/tests/test-query#> .
 
 _:pfps rdf:type foaf:Person ;
        foaf:name "Peter F. Patel-Schneider" .
@@ -194,7 +207,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-expr-bind-01> ;
    dct:title "EXISTS - BIND expression" ;
-   earlr:answer (  (  [ earlr:variable "X" ; earlr:value "1"^^<http://www.w3.org/2001/XMLSchema#integer> ] ) ) ;
+   qt:answers (  (  [ qt:variable "X" ; qt:value "1"^^<http://www.w3.org/2001/XMLSchema#integer> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["X"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"X": {"type": "typed-literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer", "value": "1"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -202,7 +216,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-expr-bind-02> ;
    dct:title "EXISTS - BIND expression - empty data" ;
-   earlr:answer (  (  [ earlr:variable "X" ; earlr:value "1"^^<http://www.w3.org/2001/XMLSchema#integer> ] ) ) ;
+   qt:answers (  (  [ qt:variable "X" ; qt:value "1"^^<http://www.w3.org/2001/XMLSchema#integer> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["X"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"X": {"type": "typed-literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer", "value": "1"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -210,7 +225,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-expr-group-by-01> ;
    dct:title "EXISTS - GROUP BY expression" ;
-   earlr:answer (  (  [ earlr:variable "C" ; earlr:value "1"^^<http://www.w3.org/2001/XMLSchema#integer> ] ) ) ;
+   qt:answers (  (  [ qt:variable "C" ; qt:value "1"^^<http://www.w3.org/2001/XMLSchema#integer> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["C"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"C": {"type": "typed-literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer", "value": "1"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -218,7 +234,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-expr-group-by-02> ;
    dct:title "EXISTS - GROUP BY expression - empty data" ;
-   earlr:answer (  (  [ earlr:variable "C" ; earlr:value "1"^^<http://www.w3.org/2001/XMLSchema#integer> ] ) ) ;
+   qt:answers (  (  [ qt:variable "C" ; qt:value "1"^^<http://www.w3.org/2001/XMLSchema#integer> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["C"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"C": {"type": "typed-literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer", "value": "1"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -226,7 +243,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-expr-order-by-01> ;
    dct:title "EXISTS - ORDER BY expression" ;
-   earlr:answer (  (  [ earlr:variable "_star_fake" ; earlr:value "1"^^<http://www.w3.org/2001/XMLSchema#integer> ] ) ) ;
+   qt:answers (  (  [ qt:variable "_star_fake" ; qt:value "1"^^<http://www.w3.org/2001/XMLSchema#integer> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["_star_fake"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"_star_fake": {"type": "typed-literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer", "value": "1"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -234,7 +252,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-expr-order-by-02> ;
    dct:title "EXISTS - ORDER BY expression - empty data" ;
-   earlr:answer (  (  [ earlr:variable "_star_fake" ; earlr:value "1"^^<http://www.w3.org/2001/XMLSchema#integer> ] ) ) ;
+   qt:answers (  (  [ qt:variable "_star_fake" ; qt:value "1"^^<http://www.w3.org/2001/XMLSchema#integer> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["_star_fake"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"_star_fake": {"type": "typed-literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer", "value": "1"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -242,7 +261,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-expr-select-01> ;
    dct:title "EXISTS - SELECT expression" ;
-   earlr:answer (  (  [ earlr:variable "X" ; earlr:value "1"^^<http://www.w3.org/2001/XMLSchema#integer> ] ) ) ;
+   qt:answers (  (  [ qt:variable "X" ; qt:value "1"^^<http://www.w3.org/2001/XMLSchema#integer> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["X"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"X": {"type": "typed-literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer", "value": "1"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -250,7 +270,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-expr-select-02> ;
    dct:title "EXISTS - SELECT expression - empty data" ;
-   earlr:answer (  (  [ earlr:variable "X" ; earlr:value "1"^^<http://www.w3.org/2001/XMLSchema#integer> ] ) ) ;
+   qt:answers (  (  [ qt:variable "X" ; qt:value "1"^^<http://www.w3.org/2001/XMLSchema#integer> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["X"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"X": {"type": "typed-literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer", "value": "1"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 
@@ -260,7 +281,7 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
 @prefix doap: <http://usefulinc.com/ns/doap#> .
 @prefix foaf: <http://xmlns.com/foaf/1.0/> .
 @prefix dct: <http://purl.org/dc/terms/> .
-@prefix earlr: <http://example.org/result/> .
+@prefix qt: <http://www.w3.org/2001/sw/DataAccess/tests/test-query#> .
 
 _:pfps rdf:type foaf:Person ;
        foaf:name "Peter F. Patel-Schneider" .
@@ -272,7 +293,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-bnode-01> ;
    dct:title "EXISTS - Data blank node, no BGP match" ;
-   earlr:answer (  ) ;
+   qt:answers (  ) ;
+   qt:json '{"head": {"link": [], "vars": ["o"]}, "results": {"distinct": false, "ordered": true, "bindings": []}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -280,7 +302,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-bnode-02> ;
    dct:title "EXISTS - Data blank node, same blank node BGP match" ;
-   earlr:answer (  (  [ earlr:variable "o" ; earlr:value _:e0 ] ) ) ;
+   qt:answers (  (  [ qt:variable "o" ; qt:value _:e0 ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["o"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"o": {"type": "bnode", "value": "nodeID://b10003"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 
@@ -290,7 +313,7 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
 @prefix doap: <http://usefulinc.com/ns/doap#> .
 @prefix foaf: <http://xmlns.com/foaf/1.0/> .
 @prefix dct: <http://purl.org/dc/terms/> .
-@prefix earlr: <http://example.org/result/> .
+@prefix qt: <http://www.w3.org/2001/sw/DataAccess/tests/test-query#> .
 
 _:pfps rdf:type foaf:Person ;
        foaf:name "Peter F. Patel-Schneider" .
@@ -302,7 +325,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-filter-01> ;
    dct:title "EXISTS - FILTER" ;
-   earlr:answer (  (  [ earlr:variable "v" ; earlr:value <ex:a> ] ) ) ;
+   qt:answers (  (  [ qt:variable "v" ; qt:value <ex:a> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["v"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"v": {"type": "uri", "value": "ex:a"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -310,7 +334,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-filter-02> ;
    dct:title "EXISTS - SELECT * - FILTER" ;
-   earlr:answer (  (  [ earlr:variable "v" ; earlr:value <ex:a> ] ) ) ;
+   qt:answers (  (  [ qt:variable "v" ; qt:value <ex:a> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["v"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"v": {"type": "uri", "value": "ex:a"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -318,7 +343,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#exists-filter-03> ;
    dct:title "EXISTS - SELECT ?v - FILTER" ;
-   earlr:answer (  (  [ earlr:variable "v" ; earlr:value <ex:a> ] ) ) ;
+   qt:answers (  (  [ qt:variable "v" ; qt:value <ex:a> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["v"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"v": {"type": "uri", "value": "ex:a"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -326,7 +352,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#minus-filter-01> ;
    dct:title "MINUS - FILTER" ;
-   earlr:answer (  ) ;
+   qt:answers (  ) ;
+   qt:json '{"head": {"link": [], "vars": ["v"]}, "results": {"distinct": false, "ordered": true, "bindings": []}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -334,7 +361,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#minus-filter-02> ;
    dct:title "MINUS - SELECT * - FILTER" ;
-   earlr:answer (  ) ;
+   qt:answers (  ) ;
+   qt:json '{"head": {"link": [], "vars": ["v"]}, "results": {"distinct": false, "ordered": true, "bindings": []}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -342,7 +370,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#minus-filter-03> ;
    dct:title "MINUS - SELECT ?v - FILTER" ;
-   earlr:answer (  ) ;
+   qt:answers (  ) ;
+   qt:json '{"head": {"link": [], "vars": ["v"]}, "results": {"distinct": false, "ordered": true, "bindings": []}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -350,7 +379,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#not-exists-filter-01> ;
    dct:title "NOT EXISTS - FILTER" ;
-   earlr:answer (  ) ;
+   qt:answers (  ) ;
+   qt:json '{"head": {"link": [], "vars": ["v"]}, "results": {"distinct": false, "ordered": true, "bindings": []}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -358,7 +388,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#not-exists-filter-02> ;
    dct:title "NOT EXISTS - SELECT * - FILTER" ;
-   earlr:answer (  ) ;
+   qt:answers (  ) ;
+   qt:json '{"head": {"link": [], "vars": ["v"]}, "results": {"distinct": false, "ordered": true, "bindings": []}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -366,7 +397,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#not-exists-filter-03> ;
    dct:title "NOT EXISTS - SELECT ?v - FILTER" ;
-   earlr:answer (  ) ;
+   qt:answers (  ) ;
+   qt:json '{"head": {"link": [], "vars": ["v"]}, "results": {"distinct": false, "ordered": true, "bindings": []}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -374,7 +406,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <#scope-filter-01> ;
    dct:title "Scope: SELECT ?w - FILTER ?v" ;
-   earlr:answer (  (  [ earlr:variable "v" ; earlr:value <ex:a> ] ) ) ;
+   qt:answers (  (  [ qt:variable "v" ; qt:value <ex:a> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["v"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"v": {"type": "uri", "value": "ex:a"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 
@@ -384,7 +417,7 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
 @prefix doap: <http://usefulinc.com/ns/doap#> .
 @prefix foaf: <http://xmlns.com/foaf/1.0/> .
 @prefix dct: <http://purl.org/dc/terms/> .
-@prefix earlr: <http://example.org/result/> .
+@prefix qt: <http://www.w3.org/2001/sw/DataAccess/tests/test-query#> .
 
 _:pfps rdf:type foaf:Person ;
        foaf:name "Peter F. Patel-Schneider" .
@@ -396,7 +429,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#existsBlank01> ;
    dct:title "EXISTS substitution to blank node" ;
-   earlr:answer (  ) ;
+   qt:answers (  ) ;
+   qt:json '{"head": {"link": [], "vars": ["x"]}, "results": {"distinct": false, "ordered": true, "bindings": []}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -404,7 +438,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#existsBound01> ;
    dct:title "EXISTS substitution to variable in BOUND" ;
-   earlr:answer (  (  [ earlr:variable "x" ; earlr:value <http://www.example.org/b> ] ) ) ;
+   qt:answers (  (  [ qt:variable "x" ; qt:value <http://www.example.org/b> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["x"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"x": {"type": "uri", "value": "http://www.example.org/b"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -412,7 +447,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#existsHernandez01> ;
    dct:title "EXISTS substitution into disconnected variable" ;
-   earlr:answer (  (  [ earlr:variable "parent" ; earlr:value <http://www.example.org/b> ] ) ) ;
+   qt:answers (  (  [ qt:variable "parent" ; qt:value <http://www.example.org/b> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["parent"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"parent": {"type": "uri", "value": "http://www.example.org/b"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -420,7 +456,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#existsHernandez02> ;
    dct:title "EXISTS substitution into disconnected variable" ;
-   earlr:answer (  (  [ earlr:variable "parent" ; earlr:value <http://www.example.org/b> ] ) ) ;
+   qt:answers (  (  [ qt:variable "parent" ; qt:value <http://www.example.org/b> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["parent"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"parent": {"type": "uri", "value": "http://www.example.org/b"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -428,7 +465,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#existsMinus01> ;
    dct:title "EXISTS substitution that removes shared variable in MINUS" ;
-   earlr:answer (  ) ;
+   qt:answers (  ) ;
+   qt:json '{"head": {"link": [], "vars": ["x"]}, "results": {"distinct": false, "ordered": true, "bindings": []}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -436,7 +474,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#existsScope01> ;
    dct:title "BIND in EXISTS to FILTER variable" ;
-   earlr:answer (  (  [ earlr:variable "x" ; earlr:value <http://www.example.org/b> ] ) ) ;
+   qt:answers (  (  [ qt:variable "x" ; qt:value <http://www.example.org/b> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["x"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"x": {"type": "uri", "value": "http://www.example.org/b"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -444,7 +483,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#existsScope02> ;
    dct:title "Twin BIND in EXISTS to FILTER variables with same value" ;
-   earlr:answer (  (  [ earlr:variable "x" ; earlr:value <http://www.example.org/b> ] ) (  [ earlr:variable "x" ; earlr:value <http://www.example.org/s> ] ) ) ;
+   qt:answers (  (  [ qt:variable "x" ; qt:value <http://www.example.org/b> ] ) (  [ qt:variable "x" ; qt:value <http://www.example.org/s> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["x"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"x": {"type": "uri", "value": "http://www.example.org/b"}}, {"x": {"type": "uri", "value": "http://www.example.org/s"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -452,7 +492,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#existsSubquery01> ;
    dct:title "SELECT in EXISTS with projection to FILTER variable" ;
-   earlr:answer (  (  [ earlr:variable "x" ; earlr:value <http://www.example.org/b> ] ) ) ;
+   qt:answers (  (  [ qt:variable "x" ; qt:value <http://www.example.org/b> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["x"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"x": {"type": "uri", "value": "http://www.example.org/b"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -460,7 +501,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#existsSubquery02> ;
    dct:title "SELECT inside group in EXISTS with projection to FILTER variable" ;
-   earlr:answer (  (  [ earlr:variable "x" ; earlr:value <http://www.example.org/b> ] ) ) ;
+   qt:answers (  (  [ qt:variable "x" ; qt:value <http://www.example.org/b> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["x"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"x": {"type": "uri", "value": "http://www.example.org/b"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -468,7 +510,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#existsSubquery03> ;
    dct:title "Twin SELECT in EXISTS for FILTER variables with same value" ;
-   earlr:answer (  ) ;
+   qt:answers (  ) ;
+   qt:json '{"head": {"link": [], "vars": ["x"]}, "results": {"distinct": false, "ordered": true, "bindings": []}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -476,7 +519,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#existsSubquery04> ;
    dct:title "SELECT in EXISTS with disconnected FILTER variable" ;
-   earlr:answer (  ) ;
+   qt:answers (  ) ;
+   qt:json '{"head": {"link": [], "vars": ["x"]}, "results": {"distinct": false, "ordered": true, "bindings": []}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -484,7 +528,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#existsSubquery05> ;
    dct:title "SELECT in EXISTS with disconnected FILTER variable" ;
-   earlr:answer (  ) ;
+   qt:answers (  ) ;
+   qt:json '{"head": {"link": [], "vars": ["x"]}, "results": {"distinct": false, "ordered": true, "bindings": []}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -492,7 +537,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#existsSubquery06> ;
    dct:title "SELECT in EXISTS with connected FILTER variable with AS" ;
-   earlr:answer (  (  [ earlr:variable "x" ; earlr:value <http://www.example.org/b> ] ) ) ;
+   qt:answers (  (  [ qt:variable "x" ; qt:value <http://www.example.org/b> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["x"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"x": {"type": "uri", "value": "http://www.example.org/b"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -500,7 +546,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#existsSubquery07> ;
    dct:title "SELECT in EXISTS with connected FILTER variable with AS" ;
-   earlr:answer (  ) ;
+   qt:answers (  ) ;
+   qt:json '{"head": {"link": [], "vars": ["x"]}, "results": {"distinct": false, "ordered": true, "bindings": []}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -508,7 +555,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#existsSubquery08> ;
    dct:title "SELECT in EXISTS with connected FILTER variable checking BOUND" ;
-   earlr:answer (  (  [ earlr:variable "x" ; earlr:value <http://www.example.org/b> ] ) ) ;
+   qt:answers (  (  [ qt:variable "x" ; qt:value <http://www.example.org/b> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["x"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"x": {"type": "uri", "value": "http://www.example.org/b"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -516,7 +564,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#existsSubquery09> ;
    dct:title "SELECT in EXISTS with disconnected FILTER variable and grouping" ;
-   earlr:answer (  ) ;
+   qt:answers (  ) ;
+   qt:json '{"head": {"link": [], "vars": ["x"]}, "results": {"distinct": false, "ordered": true, "bindings": []}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -524,7 +573,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#existsSubquery10> ;
    dct:title "SELECT in EXISTS with connected FILTER variable with different value" ;
-   earlr:answer (  (  [ earlr:variable "x" ; earlr:value <http://www.example.org/b> ] ) ) ;
+   qt:answers (  (  [ qt:variable "x" ; qt:value <http://www.example.org/b> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["x"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"x": {"type": "uri", "value": "http://www.example.org/b"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -532,7 +582,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#existsSubquery11> ;
    dct:title "SELECT in EXISTS with twin connected FILTER variables with different values" ;
-   earlr:answer (  (  [ earlr:variable "x" ; earlr:value <http://www.example.org/b> ] ) ) ;
+   qt:answers (  (  [ qt:variable "x" ; qt:value <http://www.example.org/b> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["x"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"x": {"type": "uri", "value": "http://www.example.org/b"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -540,7 +591,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#existsValues01> ;
    dct:title "VALUES in EXISTS for FILTER variable" ;
-   earlr:answer (  ) ;
+   qt:answers (  ) ;
+   qt:json '{"head": {"link": [], "vars": ["x"]}, "results": {"distinct": false, "ordered": true, "bindings": []}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -548,7 +600,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#existsValues02> ;
    dct:title "Twin VALUES in EXISTS for FILTER variables with same value" ;
-   earlr:answer (  ) ;
+   qt:answers (  ) ;
+   qt:json '{"head": {"link": [], "vars": ["x"]}, "results": {"distinct": false, "ordered": true, "bindings": []}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 
@@ -558,7 +611,7 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
 @prefix doap: <http://usefulinc.com/ns/doap#> .
 @prefix foaf: <http://xmlns.com/foaf/1.0/> .
 @prefix dct: <http://purl.org/dc/terms/> .
-@prefix earlr: <http://example.org/result/> .
+@prefix qt: <http://www.w3.org/2001/sw/DataAccess/tests/test-query#> .
 
 _:pfps rdf:type foaf:Person ;
        foaf:name "Peter F. Patel-Schneider" .
@@ -570,7 +623,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#exists01> ;
    dct:title "Exists with one constant" ;
-   earlr:answer (  (  [ earlr:variable "s" ; earlr:value <http://www.example.org/s> ] [ earlr:variable "p" ; earlr:value <http://www.example.org/p> ] [ earlr:variable "o" ; earlr:value <http://www.example.org/o> ] ) (  [ earlr:variable "s" ; earlr:value <http://www.example.org/s> ] [ earlr:variable "p" ; earlr:value <http://www.example.org/p> ] [ earlr:variable "o" ; earlr:value <http://www.example.org/o1> ] ) (  [ earlr:variable "s" ; earlr:value <http://www.example.org/s> ] [ earlr:variable "p" ; earlr:value <http://www.example.org/p> ] [ earlr:variable "o" ; earlr:value <http://www.example.org/o2> ] ) (  [ earlr:variable "s" ; earlr:value <http://www.example.org/s> ] [ earlr:variable "p" ; earlr:value <http://www.example.org/p> ] [ earlr:variable "o" ; earlr:value _:e0 ] ) ) ;
+   qt:answers (  (  [ qt:variable "s" ; qt:value <http://www.example.org/s> ] [ qt:variable "p" ; qt:value <http://www.example.org/p> ] [ qt:variable "o" ; qt:value <http://www.example.org/o> ] ) (  [ qt:variable "s" ; qt:value <http://www.example.org/s> ] [ qt:variable "p" ; qt:value <http://www.example.org/p> ] [ qt:variable "o" ; qt:value <http://www.example.org/o1> ] ) (  [ qt:variable "s" ; qt:value <http://www.example.org/s> ] [ qt:variable "p" ; qt:value <http://www.example.org/p> ] [ qt:variable "o" ; qt:value <http://www.example.org/o2> ] ) (  [ qt:variable "s" ; qt:value <http://www.example.org/s> ] [ qt:variable "p" ; qt:value <http://www.example.org/p> ] [ qt:variable "o" ; qt:value _:e0 ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["s", "p", "o"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"s": {"type": "uri", "value": "http://www.example.org/s"}, "p": {"type": "uri", "value": "http://www.example.org/p"}, "o": {"type": "uri", "value": "http://www.example.org/o"}}, {"s": {"type": "uri", "value": "http://www.example.org/s"}, "p": {"type": "uri", "value": "http://www.example.org/p"}, "o": {"type": "uri", "value": "http://www.example.org/o1"}}, {"s": {"type": "uri", "value": "http://www.example.org/s"}, "p": {"type": "uri", "value": "http://www.example.org/p"}, "o": {"type": "uri", "value": "http://www.example.org/o2"}}, {"s": {"type": "uri", "value": "http://www.example.org/s"}, "p": {"type": "uri", "value": "http://www.example.org/p"}, "o": {"type": "bnode", "value": "nodeID://b10004"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -578,7 +632,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#exists02> ;
    dct:title "Exists with ground triple" ;
-   earlr:answer (  (  [ earlr:variable "s" ; earlr:value <http://www.example.org/t> ] [ earlr:variable "p" ; earlr:value <http://www.example.org/p> ] ) (  [ earlr:variable "s" ; earlr:value <http://www.example.org/s> ] [ earlr:variable "p" ; earlr:value <http://www.example.org/p> ] ) ) ;
+   qt:answers (  (  [ qt:variable "s" ; qt:value <http://www.example.org/s> ] [ qt:variable "p" ; qt:value <http://www.example.org/p> ] ) (  [ qt:variable "s" ; qt:value <http://www.example.org/t> ] [ qt:variable "p" ; qt:value <http://www.example.org/p> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["s", "p"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"s": {"type": "uri", "value": "http://www.example.org/s"}, "p": {"type": "uri", "value": "http://www.example.org/p"}}, {"s": {"type": "uri", "value": "http://www.example.org/t"}, "p": {"type": "uri", "value": "http://www.example.org/p"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -586,7 +641,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#exists03> ;
    dct:title "Exists within graph pattern" ;
-   earlr:answer (  ) ;
+   qt:answers (  ) ;
+   qt:json '{"head": {"link": [], "vars": ["s", "p"]}, "results": {"distinct": false, "ordered": true, "bindings": []}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:failed ] .
 
 [] rdf:type earl:Assertion ;
@@ -594,7 +650,8 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#exists04> ;
    dct:title "Nested positive exists" ;
-   earlr:answer (  (  [ earlr:variable "s" ; earlr:value <http://www.example.org/s> ] [ earlr:variable "p" ; earlr:value <http://www.example.org/p> ] ) ) ;
+   qt:answers (  (  [ qt:variable "s" ; qt:value <http://www.example.org/s> ] [ qt:variable "p" ; qt:value <http://www.example.org/p> ] ) ) ;
+   qt:json '{"head": {"link": [], "vars": ["s", "p"]}, "results": {"distinct": false, "ordered": true, "bindings": [{"s": {"type": "uri", "value": "http://www.example.org/s"}, "p": {"type": "uri", "value": "http://www.example.org/p"}}]}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
 
 [] rdf:type earl:Assertion ;
@@ -602,8 +659,12 @@ _:Virtuoso doap:name "Virtuoso" ; rdf:type doap:Project .
    earl:subject _:Virtuoso ;
    earl:test <http://www.w3.org/2009/sparql/docs/tests/data-sparql11/exists/manifest#exists05> ;
    dct:title "Nested negative exists in positive exists" ;
-   earlr:answer (  ) ;
+   qt:answers (  ) ;
+   qt:json '{"head": {"link": [], "vars": ["s", "p"]}, "results": {"distinct": false, "ordered": true, "bindings": []}}'^^rdf:JSON ;
    earl:result [ rdf:type earl:TestResult ; earl:outcome earl:passed ] .
+
+
+
 
 
 
